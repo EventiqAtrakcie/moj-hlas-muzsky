@@ -1,0 +1,9 @@
+{
+  "name": "moj-hlas-muzsky",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Môj hlas (mužský) – číta napísaný slovenský text nahlas prirodzeným mužským hlasom.",
+  "dependencies": {
+    "msedge-tts": "2.1.1"
+  }
+}
