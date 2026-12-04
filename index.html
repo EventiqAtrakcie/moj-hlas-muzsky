@@ -174,7 +174,8 @@
     background: var(--teal); border: 4px solid var(--panel); cursor: pointer;
   }
 
-  .section-title { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 2px 4px 10px; font-weight: 700; }
+  .section-title { font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 22px 4px 10px; font-weight: 700; }
+  #phrases-root > .section-title:first-child { margin-top: 6px; }
   .phrases { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .phrase {
     border: 1px solid var(--chip-line); background: var(--chip); color: var(--text);
@@ -227,8 +228,7 @@
       </div>
     </div>
 
-    <div class="section-title">Rýchle frázy</div>
-    <div class="phrases" id="phrases"></div>
+    <div id="phrases-root"></div>
 
     <footer>
       Hlas tvorí <b>Microsoft</b> (sk-SK Lukáš).<br />
@@ -417,36 +417,53 @@
     stopBtn.addEventListener('click', () => { stop(); statusEl.textContent = ''; });
 
     /* ----- Rýchle frázy ----- */
-    const PHRASES = [
-      { t: 'Ahoj.', wide: false },
-      { t: 'Ďakujem.', wide: false },
-      { t: 'Prosím.', wide: false },
-      { t: 'Áno.', wide: false },
-      { t: 'Nie.', wide: false },
-      { t: 'Moment, prosím.', wide: false },
-      { t: 'Mám sa dobre, len ma bolí hrdlo.', wide: true },
-      { t: 'Prepáč, som zachrípnutý a nemôžem rozprávať.', wide: true },
-      { t: 'Som veľmi zachrípnutý a musím dodržiavať hlasivkové ticho.', wide: true },
-      { t: 'Budem zatiaľ rozprávať takto.', wide: true },
-      { t: 'Ľúbim ťa, Maťuška.', wide: false },
-      { t: 'Ľúbim ťa, Samuško.', wide: false },
-      { t: 'Idem kadiť.', wide: false },
-      { t: 'Dáme kávu?', wide: false },
-      { t: 'Espresso.', wide: false },
-      { t: 'Jebem na to.', wide: false },
-      { t: 'Tá skurvená čarodejnica.', wide: false },
-      { t: 'Vyšetrenie mám až štrnásteho, žiaľ.', wide: true },
-      { t: 'Dobré ráno.', wide: false },
-      { t: 'Ahoj, pekný deň.', wide: false },
-      { t: 'Čaves, pekný deň.', wide: false },
+    const GROUPS = [
+      { title: 'Pozdravy', items: [
+        { t: 'Ahoj.', wide: false },
+        { t: 'Dobré ráno.', wide: false },
+        { t: 'Ahoj, pekný deň.', wide: false },
+        { t: 'Čaves, pekný deň.', wide: false },
+      ]},
+      { title: 'Bežné', items: [
+        { t: 'Áno.', wide: false },
+        { t: 'Nie.', wide: false },
+        { t: 'Ďakujem.', wide: false },
+        { t: 'Prosím.', wide: false },
+        { t: 'Moment, prosím.', wide: false },
+        { t: 'Dáme kávu?', wide: false },
+        { t: 'Espresso.', wide: false },
+      ]},
+      { title: 'O hlase', items: [
+        { t: 'Budem zatiaľ rozprávať takto.', wide: true },
+        { t: 'Prepáč, som zachrípnutý a nemôžem rozprávať.', wide: true },
+        { t: 'Som veľmi zachrípnutý a musím dodržiavať hlasivkové ticho.', wide: true },
+        { t: 'Mám sa dobre, len ma bolí hrdlo.', wide: true },
+        { t: 'Vyšetrenie mám až štrnásteho, žiaľ.', wide: true },
+      ]},
+      { title: 'Osobné', items: [
+        { t: 'Ľúbim ťa, Maťuška.', wide: false },
+        { t: 'Ľúbim ťa, Samuško.', wide: false },
+        { t: 'Idem kadiť.', wide: false },
+        { t: 'Jebem na to.', wide: false },
+        { t: 'Tá skurvená čarodejnica.', wide: false },
+      ]},
     ];
-    const phrasesEl = document.getElementById('phrases');
-    for (const p of PHRASES) {
-      const b = document.createElement('button');
-      b.className = 'phrase' + (p.wide ? ' wide' : '');
-      b.textContent = p.t;
-      b.addEventListener('click', () => speak(p.t));
-      phrasesEl.appendChild(b);
+    const root = document.getElementById('phrases-root');
+    for (const g of GROUPS) {
+      const h = document.createElement('div');
+      h.className = 'section-title';
+      h.textContent = g.title;
+      root.appendChild(h);
+      const grid = document.createElement('div');
+      grid.className = 'phrases';
+      for (const p of g.items) {
+        const b = document.createElement('button');
+        b.className = 'phrase' + (p.wide ? ' wide' : '');
+        b.textContent = p.t;
+        b.addEventListener('click', () => speak(p.t));
+        grid.appendChild(b);
+      }
+      root.appendChild(grid);
     }
   </script>
 </body>
